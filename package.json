@@ -3,13 +3,12 @@
   "version": "1.0.0",
   "main": "electron/main.js",
   "scripts": {
-    "build:angular": "cd frontend && ng build --base-href ./",
-    "start": "npm run build:angular && npx electron electron/main.js",
+    "build:angular": "cd frontend && ng build --configuration production --base-href ./",
+    "start": "npm run build:angular && npx electron .",
     "package": "npm run build:angular && npx electron-packager . BibliotecaGerenciada --platform=win32 --arch=x64 --out=dist --overwrite"
   },
   "devDependencies": {
     "electron": "^28.3.3",
-    "electron-builder": "^26.7.0",
     "electron-packager": "^17.1.0"
   }
 }

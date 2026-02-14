@@ -13,7 +13,9 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, '../frontend/dist/frontend/index.html'));
+  const indexPath = path.resolve(__dirname, '../frontend/dist/frontend/index.html');
+  win.loadURL(`file://${indexPath}`);
+  win.webContents.openDevTools();
 }
 
 app.whenReady().then(createWindow);
@@ -25,7 +27,6 @@ app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
 
-// ---- IPC handlers (exemplos)
 ipcMain.handle('livros:listar', () => database.listarLivros());
 ipcMain.handle('livros:buscar', (event, filtros) => database.buscarLivros(filtros));
 ipcMain.handle('livros:criar', (event, data) => database.criarLivro(data));
