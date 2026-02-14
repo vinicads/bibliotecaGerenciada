@@ -1,0 +1,126 @@
+<div class="min-h-screen flex flex-col bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-100 text-gray-800">
+
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-blue-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+
+      <div class="flex items-center gap-4 cursor-pointer" routerLink="/">
+        <img src="assets/logo.png" class="w-12 drop-shadow-sm" />
+        <div class="flex flex-col leading-tight">
+          <span class="text-xl font-bold text-blue-700">
+            Biblioteca Gerenciada
+          </span>
+          <span class="text-sm text-gray-500">
+            Sistema de Controle Escolar
+          </span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-10 text-base font-medium">
+
+        <a routerLink="/" 
+           routerLinkActive="text-blue-700 font-semibold"
+           class="hover:text-blue-600 transition cursor-pointer">
+          Início
+        </a>
+
+        <a routerLink="/livros" 
+           routerLinkActive="text-blue-700 font-semibold"
+           class="hover:text-blue-600 transition cursor-pointer">
+          Livros
+        </a>
+
+        <a routerLink="/emprestimos" 
+           routerLinkActive="text-blue-700 font-semibold"
+           class="hover:text-blue-600 transition cursor-pointer">
+          Empréstimos
+        </a>
+
+      </nav>
+
+      <div class="md:hidden">
+        <button 
+          (click)="menuAberto = !menuAberto"
+          class="p-2 rounded-lg bg-blue-100 hover:bg-blue-200 transition cursor-pointer text-blue-700 text-xl">
+          ☰
+        </button>
+      </div>
+
+    </div>
+
+    <div *ngIf="menuAberto" 
+         class="md:hidden px-8 pb-6 space-y-4 bg-white border-t border-blue-100 shadow-sm">
+
+      <a routerLink="/" 
+         (click)="menuAberto=false"
+         class="block py-2 text-lg hover:text-blue-700 transition cursor-pointer">
+        Início
+      </a>
+
+      <a routerLink="/livros" 
+         (click)="menuAberto=false"
+         class="block py-2 text-lg hover:text-blue-700 transition cursor-pointer">
+        Livros
+      </a>
+
+      <a routerLink="/emprestimos" 
+         (click)="menuAberto=false"
+         class="block py-2 text-lg hover:text-blue-700 transition cursor-pointer">
+        Empréstimos
+      </a>
+
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-white border-t border-blue-100 mt-16">
+    <div class="max-w-7xl mx-auto px-8 py-10">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
+
+        <div>
+          <div class="font-bold text-blue-700 text-base mb-3">
+            Biblioteca Gerenciada
+          </div>
+          <p class="text-gray-600">
+            Sistema desenvolvido para facilitar o controle de livros e empréstimos em ambiente escolar.
+          </p>
+        </div>
+
+        <div>
+          <div class="font-semibold mb-3 text-gray-700">
+            Navegação
+          </div>
+          <div class="flex flex-col gap-2">
+            <a routerLink="/" class="hover:text-blue-700 transition cursor-pointer">
+              Início
+            </a>
+            <a routerLink="/livros" class="hover:text-blue-700 transition cursor-pointer">
+              Livros
+            </a>
+            <a routerLink="/emprestimos" class="hover:text-blue-700 transition cursor-pointer">
+              Empréstimos
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-semibold mb-3 text-gray-700">
+            Informações
+          </div>
+          <p class="text-gray-600">
+            Organização acadêmica com simplicidade e eficiência.
+          </p>
+          <p class="mt-4 text-xs text-gray-400">
+            © 2026 • Desenvolvido por Vinícius
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+</div>

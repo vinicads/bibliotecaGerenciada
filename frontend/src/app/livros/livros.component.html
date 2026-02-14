@@ -1,0 +1,123 @@
+<div class="p-10 bg-gray-50 min-h-screen">
+
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+    <h1 class="text-4xl font-bold text-blue-700">
+      📚 Gerenciar Livros
+    </h1>
+
+    <button
+      (click)="abrirCriar()"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-lg transition cursor-pointer flex items-center gap-2 text-lg"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Novo Livro
+    </button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-blue-100">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+
+      <input [(ngModel)]="filtros.nome" placeholder="Nome" class="input"/>
+      <input [(ngModel)]="filtros.autor" placeholder="Autor" class="input"/>
+      <input [(ngModel)]="filtros.editora" placeholder="Editora" class="input"/>
+      <input [(ngModel)]="filtros.tombo" placeholder="Tombo" class="input"/>
+
+      <select [(ngModel)]="filtros.emprestado" class="input">
+        <option value="">Todos</option>
+        <option value="0">Disponível</option>
+        <option value="1">Emprestado</option>
+      </select>
+
+    </div>
+
+    <div class="flex gap-4 mt-6">
+      <button (click)="buscarLivros()" class="btn-primary">🔍 Buscar</button>
+      <button (click)="limparFiltros()" class="btn-secondary">♻ Limpar</button>
+    </div>
+  </div>
+
+  <!-- Lista de livros em cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div *ngFor="let livro of livros" class="bg-white rounded-2xl shadow-lg p-6 border border-blue-100 hover:shadow-2xl transition relative">
+
+      <!-- Icone do livro -->
+      <div class="absolute top-4 right-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+        </svg>
+      </div>
+
+      <h2 class="text-xl font-bold text-blue-700 mb-2">{{ livro.nome }}</h2>
+      <p class="text-gray-600 mb-1"><strong>Autor:</strong> {{ livro.autor }}</p>
+      <p class="text-gray-600 mb-1"><strong>Editora:</strong> {{ livro.editora }}</p>
+      <p class="text-gray-600 mb-3"><strong>Tombo:</strong> {{ livro.tombo }}</p>
+
+      <span
+        [ngClass]="livro.emprestado ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'"
+        class="px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block"
+      >
+        {{ livro.emprestado ? 'Emprestado' : 'Disponível' }}
+      </span>
+
+      <div class="flex gap-4 mt-4">
+        <button (click)="abrirEditar(livro)" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h6m-6 4h6m-6 4h6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          Editar
+        </button>
+        <button (click)="abrirExcluir(livro)" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Criar/Editar -->
+<div *ngIf="modalAberto" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-10 w-full max-w-lg shadow-2xl">
+    <h2 class="text-2xl font-bold mb-6">
+      {{ editando ? 'Editar Livro' : 'Novo Livro' }}
+    </h2>
+
+    <div class="space-y-4">
+      <input [(ngModel)]="form.nome" placeholder="Nome do livro" class="input"/>
+      <input [(ngModel)]="form.autor" placeholder="Autor" class="input"/>
+      <input [(ngModel)]="form.editora" placeholder="Editora" class="input"/>
+      <input [(ngModel)]="form.tombo" placeholder="Tombo" class="input"/>
+    </div>
+
+    <div class="flex justify-end gap-4 mt-8">
+      <button (click)="modalAberto=false" class="btn-secondary">Cancelar</button>
+      <button (click)="salvar()" class="btn-primary">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Excluir -->
+<div *ngIf="modalExcluir" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl text-center">
+    <h2 class="text-xl font-bold mb-6">
+      Confirmar exclusão?
+    </h2>
+    <p class="mb-8">
+      Deseja excluir o livro <strong>{{ livroSelecionado?.nome }}</strong>?
+    </p>
+    <div class="flex justify-center gap-6">
+      <button (click)="modalExcluir=false" class="btn-secondary">Cancelar</button>
+      <button (click)="confirmarExcluir()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg cursor-pointer flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        Excluir
+      </button>
+    </div>
+  </div>
+</div>
