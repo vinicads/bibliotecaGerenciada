@@ -10,12 +10,16 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false
-    }
+    },
+    autoHideMenuBar: true,
+    icon: path.join(__dirname, '../frontend/src/assets/logo.png'),
+    resizable: true,
+    fullscreenable: false,
+    title: 'Biblioteca Gerenciada'
   });
 
-  const indexPath = path.resolve(__dirname, '../frontend/dist/frontend/index.html');
-  win.loadURL(`file://${indexPath}`);
-  win.webContents.openDevTools();
+  const indexPath = path.join(__dirname, '../frontend/dist/frontend/index.html');
+  win.loadFile(indexPath);
 }
 
 app.whenReady().then(createWindow);
@@ -23,10 +27,12 @@ app.whenReady().then(createWindow);
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+
 app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
 
+// Handlers do banco de dados
 ipcMain.handle('livros:listar', () => database.listarLivros());
 ipcMain.handle('livros:buscar', (event, filtros) => database.buscarLivros(filtros));
 ipcMain.handle('livros:criar', (event, data) => database.criarLivro(data));
